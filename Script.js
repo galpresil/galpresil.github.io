@@ -215,7 +215,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     const cardCategories = (card.dataset.categories || '').split(/\s+/).filter(Boolean);
                     card.classList.toggle('hidden-by-filter', !cardCategories.includes(selected));
                 }
+                card.classList.remove('active');
             });
+
+            // Automatically open the first visible project in the selected category
+            const firstVisible = Array.from(projectCards).find(card => !card.classList.contains('hidden-by-filter'));
+            if (firstVisible) {
+                firstVisible.classList.add('active');
+                const firstRadio = firstVisible.querySelector('input[type="radio"]');
+                if (firstRadio) firstRadio.checked = true;
+            }
         });
     });
 
