@@ -25,7 +25,10 @@
     #carousel-bingo-3:checked~.carousel-controls label[for="carousel-bingo-3"],
     #carousel-bingo-4:checked~.carousel-controls label[for="carousel-bingo-4"],
     #carousel-excel-1:checked~.carousel-controls label[for="carousel-excel-1"],
-    #carousel-excel-2:checked~.carousel-controls label[for="carousel-excel-2"] {
+    #carousel-excel-2:checked~.carousel-controls label[for="carousel-excel-2"],
+    #carousel-cinema-1:checked~.carousel-controls label[for="carousel-cinema-1"],
+    #carousel-cinema-2:checked~.carousel-controls label[for="carousel-cinema-2"],
+    #carousel-cinema-3:checked~.carousel-controls label[for="carousel-cinema-3"] {
       background: var(--accent-2);
     }
 
@@ -77,6 +80,18 @@
       transform: translateX(-100%);
     }
 
+    #carousel-cinema-1:checked~.carousel-images {
+      transform: translateX(0%);
+    }
+
+    #carousel-cinema-2:checked~.carousel-images {
+      transform: translateX(-100%);
+    }
+
+    #carousel-cinema-3:checked~.carousel-images {
+      transform: translateX(-200%);
+    }
+
     #carousel-movie-1:checked~.carousel-nav label[data-slide="1"],
     #carousel-movie-2:checked~.carousel-nav label[data-slide="2"],
     #carousel-movie-3:checked~.carousel-nav label[data-slide="3"],
@@ -88,7 +103,10 @@
     #carousel-bingo-3:checked~.carousel-nav label[data-slide="3"],
     #carousel-bingo-4:checked~.carousel-nav label[data-slide="4"],
     #carousel-excel-1:checked~.carousel-nav label[data-slide="1"],
-    #carousel-excel-2:checked~.carousel-nav label[data-slide="2"] {
+    #carousel-excel-2:checked~.carousel-nav label[data-slide="2"],
+    #carousel-cinema-1:checked~.carousel-nav label[data-slide="1"],
+    #carousel-cinema-2:checked~.carousel-nav label[data-slide="2"],
+    #carousel-cinema-3:checked~.carousel-nav label[data-slide="3"] {
       display: block;
     }
 
@@ -228,6 +246,80 @@
                   </ul>
                   <a href="https://github.com/galpresil/AI_Movie_Recommender" class="github-btn"><i
                       class="fab fa-github"></i> View on GitHub</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card project-card" data-categories="web">
+          <div class="project-header" onclick="toggleProject(this)">
+            <h3>Cinematographer &amp; Video Editor Portfolio</h3>
+            <i class="fas fa-chevron-down toggle-icon"></i>
+          </div>
+          <div class="project-body-wrapper">
+            <div class="project-body-inner">
+              <div class="project-content-pad">
+                <div class="project-text">
+                  <p class="muted" style="margin-bottom: 0;">Portfolio website delivers a cinematic, minimalist visual
+                    experience with lightning-fast load times, interactive video showcases, and dynamic content
+                    management.
+                    <a href="https://shaked-moalem.web.app/" target="_blank"
+                      style="text-decoration: underline; color: var(--accent); font-weight: 500; display: inline-block;">Visit website »</a>
+                  </p>
+                </div>
+                <div class="project-media">
+                  <div class="carousel">
+                    <input type="radio" name="carousel-cinema" id="carousel-cinema-1" checked>
+                    <input type="radio" name="carousel-cinema" id="carousel-cinema-2">
+                    <input type="radio" name="carousel-cinema" id="carousel-cinema-3">
+                    <div class="carousel-nav">
+                      <label for="carousel-cinema-3" class="prev" data-slide="1"><i
+                          class="fas fa-angle-left"></i></label>
+                      <label for="carousel-cinema-2" class="next" data-slide="1"><i
+                          class="fas fa-angle-right"></i></label>
+                      <label for="carousel-cinema-1" class="prev" data-slide="2"><i
+                          class="fas fa-angle-left"></i></label>
+                      <label for="carousel-cinema-3" class="next" data-slide="2"><i
+                          class="fas fa-angle-right"></i></label>
+                      <label for="carousel-cinema-2" class="prev" data-slide="3"><i
+                          class="fas fa-angle-left"></i></label>
+                      <label for="carousel-cinema-1" class="next" data-slide="3"><i
+                          class="fas fa-angle-right"></i></label>
+                    </div>
+                    <div class="carousel-images">
+                      <div class="carousel-image">
+                        <img src="Projects_imgs_and_videos/1_Cinematographer_Portfolio_Hero.png">
+                        <button class="zoom-btn"
+                          onclick="openModal('Projects_imgs_and_videos/1_Cinematographer_Portfolio_Hero.png')"><i
+                            class="fas fa-expand"></i></button>
+                      </div>
+                      <div class="carousel-image">
+                        <img src="Projects_imgs_and_videos/2_Cinematographer_Portfolio_Intro.png">
+                        <button class="zoom-btn"
+                          onclick="openModal('Projects_imgs_and_videos/2_Cinematographer_Portfolio_Intro.png')"><i
+                            class="fas fa-expand"></i></button>
+                      </div>
+                      <div class="carousel-image">
+                        <img src="Projects_imgs_and_videos/3_Cinematographer_Portfolio_CMS.png">
+                        <button class="zoom-btn"
+                          onclick="openModal('Projects_imgs_and_videos/3_Cinematographer_Portfolio_CMS.png')"><i
+                            class="fas fa-expand"></i></button>
+                      </div>
+                    </div>
+                    <div class="carousel-controls">
+                      <label for="carousel-cinema-1"></label><label for="carousel-cinema-2"></label><label
+                        for="carousel-cinema-3"></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="project-meta-info">
+                  <ul class="skills-list-proj" style="margin-top: 5px;">
+                    <li>Web Development</li>
+                    <li>AI Pair Programming / AI-Assisted Programming</li>
+                    <li>Web Design</li>
+                    <li>Quality Assurance</li>
+                  </ul>
                 </div>
               </div>
             </div>
