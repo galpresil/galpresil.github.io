@@ -37,13 +37,19 @@ menuLinks.forEach(link => {
     });
 });
 
-// Accordion for Projects
+// Accordion for Projects (only one open at a time)
 function toggleProject(headerElement) {
     const card = headerElement.parentElement;
-    card.classList.toggle('active');
-    
-    // Reset carousel to first slide when card is opened
-    if (card.classList.contains('active')) {
+    const isOpening = !card.classList.contains('active');
+
+    document.querySelectorAll('.project-card.active').forEach(openCard => {
+        openCard.classList.remove('active');
+    });
+
+    if (isOpening) {
+        card.classList.add('active');
+
+        // Reset carousel to first slide when card is opened
         const firstRadio = card.querySelector('input[type="radio"]');
         if (firstRadio) {
             firstRadio.checked = true;
