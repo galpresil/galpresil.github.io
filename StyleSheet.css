@@ -796,9 +796,61 @@ section {
 }
 
 .modal img {
-  max-width: 90vw;
+  max-width: 82vw;
   max-height: 90vh;
   border-radius: var(--radius);
+}
+
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  background: rgba(240, 242, 244, 0.9);
+  color: var(--text-main);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  z-index: 10000;
+}
+
+.modal-nav:hover {
+  background: #e5e9ee;
+}
+
+.modal-prev {
+  left: 24px;
+}
+
+.modal-next {
+  right: 24px;
+}
+
+@media(max-width: 768px) {
+  .modal img {
+    max-width: 88vw;
+  }
+
+  .modal-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  .modal-prev {
+    left: 10px;
+  }
+
+  .modal-next {
+    right: 10px;
+  }
 }
 
 .modal .close-btn {

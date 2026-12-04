@@ -51,12 +51,48 @@ function toggleProject(headerElement) {
     }
 }
 
-// Zoom Modal Logic
+// Zoom Modal Logic (with Carousel Navigation)
+let modalCarousel = null;
+let modalSlides = [];
+let modalIndex = 0;
+
 function openModal(src) {
     const modal = document.getElementById('imgModal');
     const modalImg = document.getElementById('modalImg');
+    const prevBtn = document.getElementById('modalPrev');
+    const nextBtn = document.getElementById('modalNext');
+
+    const matchingImg = Array.from(document.querySelectorAll('.carousel img'))
+        .find(img => img.getAttribute('src') === src);
+
+    modalCarousel = matchingImg ? matchingImg.closest('.carousel') : null;
+    modalSlides = modalCarousel
+        ? Array.from(modalCarousel.querySelectorAll('.carousel-image img')).map(img => img.getAttribute('src'))
+        : [src];
+    modalIndex = Math.max(0, modalSlides.indexOf(src));
+
+    const hasMultiple = modalSlides.length > 1;
+    if (prevBtn) prevBtn.style.display = hasMultiple ? 'flex' : 'none';
+    if (nextBtn) nextBtn.style.display = hasMultiple ? 'flex' : 'none';
+
     modal.classList.add('open');
-    modalImg.src = src;
+    modalImg.src = modalSlides[modalIndex];
+}
+
+function navigateModal(step) {
+    if (modalSlides.length < 2) return;
+    modalIndex = (modalIndex + step + modalSlides.length) % modalSlides.length;
+
+    const modalImg = document.getElementById('modalImg');
+    modalImg.src = modalSlides[modalIndex];
+
+    // Sync underlying carousel radio input
+    if (modalCarousel) {
+        const radios = modalCarousel.querySelectorAll('input[type="radio"]');
+        if (radios[modalIndex]) {
+            radios[modalIndex].checked = true;
+        }
+    }
 }
 
 function closeModal() {
@@ -64,12 +100,42 @@ function closeModal() {
     const modalImg = document.getElementById('modalImg');
     modal.classList.remove('open');
     modalImg.src = '';
+    modalCarousel = null;
+    modalSlides = [];
 }
 
-// Close modal when clicking outside the image
-document.getElementById('imgModal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
-});
+// Close modal when clicking outside the image, plus keyboard & swipe navigation
+(function() {
+    const modal = document.getElementById('imgModal');
+    if (!modal) return;
+
+    modal.addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') navigateModal(-1);
+        else if (e.key === 'ArrowRight') navigateModal(1);
+    });
+
+    let startX = 0;
+    let startY = 0;
+    modal.addEventListener('touchstart', function(e) {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    modal.addEventListener('touchend', function(e) {
+        if (e.changedTouches.length !== 1) return;
+        const diffX = e.changedTouches[0].clientX - startX;
+        const diffY = e.changedTouches[0].clientY - startY;
+        if (Math.abs(diffX) < 40 || Math.abs(diffX) < Math.abs(diffY)) return;
+        navigateModal(diffX < 0 ? 1 : -1);
+    }, { passive: true });
+})();
 
 // Typewriter
 document.addEventListener('DOMContentLoaded', function() {

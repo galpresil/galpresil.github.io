@@ -689,7 +689,9 @@
 
   <div class="modal" id="imgModal">
     <button class="close-btn" onclick="closeModal()">&times;</button>
+    <button type="button" class="modal-nav modal-prev" id="modalPrev" onclick="navigateModal(-1)" aria-label="Previous image"><i class="fas fa-angle-left"></i></button>
     <img id="modalImg" src="">
+    <button type="button" class="modal-nav modal-next" id="modalNext" onclick="navigateModal(1)" aria-label="Next image"><i class="fas fa-angle-right"></i></button>
   </div>
   <div id="copy-toast" class="copy-toast"><i class="fas fa-check"></i> Link Copied</div>
   <script src="Script.js"></script>
