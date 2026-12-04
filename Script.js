@@ -85,25 +85,40 @@ document.addEventListener('DOMContentLoaded', function() {
     typeWriter();
 });
 
-// Auto-slide Carousels (only when card is open)
+// Touch Swipe Support for Carousels (mobile)
 document.addEventListener('DOMContentLoaded', function() {
-    const carouselNames = ['carousel-movie', 'carousel-hr', 'carousel-bingo', 'carousel-excel'];
-    
-    carouselNames.forEach(name => {
-        setInterval(() => {
-            const inputs = document.querySelectorAll(`input[name="${name}"]`);
-            if (inputs.length === 0) return;
-            
-            const firstInput = inputs[0];
-            const projectCard = firstInput.closest('.project-card');
-            
-            // Only auto-slide if the containing project card is active/open
-            if (projectCard && projectCard.classList.contains('active')) {
-                let checkedIndex = Array.from(inputs).findIndex(input => input.checked);
-                let nextIndex = (checkedIndex + 1) % inputs.length;
-                inputs[nextIndex].checked = true;
-            }
-        }, 4000); // Change slide every 4 seconds
+    const carousels = document.querySelectorAll('.carousel');
+
+    carousels.forEach(carousel => {
+        let startX = 0;
+        let startY = 0;
+
+        carousel.addEventListener('touchstart', function(e) {
+            if (e.touches.length !== 1) return;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', function(e) {
+            if (e.changedTouches.length !== 1) return;
+            const diffX = e.changedTouches[0].clientX - startX;
+            const diffY = e.changedTouches[0].clientY - startY;
+
+            // Only handle deliberate horizontal swipes
+            if (Math.abs(diffX) < 40 || Math.abs(diffX) < Math.abs(diffY)) return;
+
+            const inputs = carousel.querySelectorAll('input[type="radio"]');
+            if (inputs.length < 2) return;
+
+            const checkedIndex = Array.from(inputs).findIndex(input => input.checked);
+            if (checkedIndex === -1) return;
+
+            const nextIndex = diffX < 0
+                ? (checkedIndex + 1) % inputs.length
+                : (checkedIndex - 1 + inputs.length) % inputs.length;
+
+            inputs[nextIndex].checked = true;
+        }, { passive: true });
     });
 });
 
