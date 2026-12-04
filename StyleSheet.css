@@ -1032,20 +1032,19 @@ footer {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
-  background-color: var(--text-main);
-  border-radius: 2px;
+  height: 1px;
+  background-color: #6b7280;
   transform: scaleX(0);
   transition: transform 0.25s ease;
 }
 
 .filter-btn:hover {
-  color: var(--text-main);
+  color: #6b7280;
 }
 
 .filter-btn.active {
-  color: var(--text-main);
-  font-weight: 500;
+  color: #5b6470;
+  font-weight: 400;
 }
 
 .filter-btn.active::after {
