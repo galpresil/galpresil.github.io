@@ -122,42 +122,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Project Category Filters (All + Multi-select)
+// Project Category Filters (Single-select)
 document.addEventListener('DOMContentLoaded', function() {
     const filterButtons = document.querySelectorAll('.project-filters .filter-btn');
-    const allBtn = document.querySelector('.project-filters .filter-btn[data-filter="all"]');
     const projectCards = document.querySelectorAll('.projects-container .project-card');
 
-    if (!filterButtons.length || !allBtn) return;
-
-    function updateProjectsVisibility() {
-        const activeCategories = Array.from(filterButtons)
-            .filter(btn => btn.dataset.filter !== 'all' && btn.classList.contains('active'))
-            .map(btn => btn.dataset.filter);
-
-        if (activeCategories.length === 0) {
-            allBtn.classList.add('active');
-            projectCards.forEach(card => card.classList.remove('hidden-by-filter'));
-            return;
-        }
-
-        allBtn.classList.remove('active');
-        projectCards.forEach(card => {
-            const cardCategories = (card.dataset.categories || '').split(/\s+/).filter(Boolean);
-            const matches = activeCategories.some(cat => cardCategories.includes(cat));
-            card.classList.toggle('hidden-by-filter', !matches);
-        });
-    }
+    if (!filterButtons.length) return;
 
     filterButtons.forEach(btn => {
         btn.addEventListener('click', function() {
-            if (this.dataset.filter === 'all') {
-                filterButtons.forEach(b => b.classList.remove('active'));
-                allBtn.classList.add('active');
-            } else {
-                this.classList.toggle('active');
-            }
-            updateProjectsVisibility();
+            const selected = this.dataset.filter;
+
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            projectCards.forEach(card => {
+                if (selected === 'all') {
+                    card.classList.remove('hidden-by-filter');
+                } else {
+                    const cardCategories = (card.dataset.categories || '').split(/\s+/).filter(Boolean);
+                    card.classList.toggle('hidden-by-filter', !cardCategories.includes(selected));
+                }
+            });
         });
     });
 });
