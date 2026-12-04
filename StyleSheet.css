@@ -222,10 +222,10 @@ nav ul a:hover {
 }
 
 .hero .btn:hover {
-  background: rgba(108, 154, 158, 0.15);
-  color: var(--accent);
-  border: 1px solid transparent;
-  box-shadow: 0 8px 20px rgba(108, 154, 158, 0.1);
+  background: transparent;
+  color: #466e72;
+  border: 1px solid var(--accent);
+  box-shadow: none;
 }
 
 .contact-icons {
