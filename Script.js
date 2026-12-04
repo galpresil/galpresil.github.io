@@ -218,5 +218,47 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
+
+    // Deep-linking to specific projects, category filters, or sections via URL hash
+    function handleDeepLink() {
+        const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+        if (!rawHash) return;
+
+        // Category deep links: #projects-ai, #projects-bi, #projects-web
+        if (rawHash.startsWith('projects-')) {
+            const category = rawHash.replace('projects-', '').toLowerCase();
+            const targetFilterBtn = document.querySelector(`.project-filters .filter-btn[data-filter="${category}"]`);
+            const projectsSection = document.getElementById('projects');
+            if (targetFilterBtn) {
+                targetFilterBtn.click();
+                if (projectsSection) projectsSection.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+        }
+
+        // Case-insensitive lookup for section or project card ID
+        const target = document.getElementById(rawHash)
+            || document.getElementById(rawHash.toLowerCase());
+        if (!target) return;
+
+        if (target.classList.contains('project-card')) {
+            // Ensure All filter is active so the card isn't hidden
+            const allBtn = document.querySelector('.project-filters .filter-btn[data-filter="all"]');
+            if (allBtn) allBtn.click();
+
+            // Close other cards and open the linked project card
+            document.querySelectorAll('.project-card.active').forEach(c => c.classList.remove('active'));
+            target.classList.add('active');
+            const firstRadio = target.querySelector('input[type="radio"]');
+            if (firstRadio) firstRadio.checked = true;
+        }
+
+        setTimeout(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+    }
+
+    handleDeepLink();
+    window.addEventListener('hashchange', handleDeepLink);
 });
 

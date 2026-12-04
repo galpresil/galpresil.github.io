@@ -1114,6 +1114,10 @@ footer {
   right: 0;
 }
 
+.project-card {
+  scroll-margin-top: 85px;
+}
+
 .project-card.hidden-by-filter {
   display: none;
 }
