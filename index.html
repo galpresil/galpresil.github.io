@@ -149,7 +149,14 @@
       </div>
       <div class="container projects-container">
 
-        <div class="card project-card">
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI / ML</button>
+          <button type="button" class="filter-btn" data-filter="bi">BI &amp; Data</button>
+          <button type="button" class="filter-btn" data-filter="web">Web</button>
+        </div>
+
+        <div class="card project-card" data-categories="ai web">
           <div class="project-header" onclick="toggleProject(this)">
             <h3>AI Movie Recommender Platform (RAG)</h3>
             <i class="fas fa-chevron-down toggle-icon"></i>
@@ -227,7 +234,7 @@
           </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-categories="ai bi web">
           <div class="project-header" onclick="toggleProject(this)">
             <h3>Sentiment Detection System Using Machine Learning</h3>
             <i class="fas fa-chevron-down toggle-icon"></i>
@@ -267,7 +274,7 @@
           </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-categories="bi">
           <div class="project-header" onclick="toggleProject(this)">
             <h3>HR Dashboard with Power BI</h3>
             <i class="fas fa-chevron-down toggle-icon"></i>
@@ -333,7 +340,7 @@
           </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-categories="bi">
           <div class="project-header" onclick="toggleProject(this)">
             <h3>Sales Dashboard & Search Form with Excel</h3>
             <i class="fas fa-chevron-down toggle-icon"></i>
@@ -390,7 +397,7 @@
           </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-categories="web">
           <div class="project-header" onclick="toggleProject(this)">
             <h3>Interactive Image Bingo Game</h3>
             <i class="fas fa-chevron-down toggle-icon"></i>
@@ -465,7 +472,7 @@
           </div>
         </div>
 
-        <div class="card project-card">
+        <div class="card project-card" data-categories="web">
           <div class="project-header" onclick="toggleProject(this)">
             <h3>Portfolio Website - Gal Presil</h3>
             <i class="fas fa-chevron-down toggle-icon"></i>
@@ -505,10 +512,33 @@
 
         <div class="timeline-item current">
           <div class="timeline-card resume-card">
+            <h3 class="resume-title">Information Technology Project Manager</h3>
+            <div class="resume-meta">
+              <span class="resume-org">Afeka Tel Aviv Academic College of Engineering · Full-time</span>
+              <span class="resume-date">Dec 2026 – Present</span>
+            </div>
+            <ul class="muted resume-list">
+              <li>Managing information systems projects from initiation to production.</li>
+              <li>Analyzing data, systems, and client needs to define requirements and work plans.</li>
+              <li>Implementing AI solutions to enhance organizational performance.</li>
+              <li>Leading documentation, access management, end-user training, and technical support.</li>
+            </ul>
+            <ul class="skills-list-exp">
+              <li>IT Project Management</li>
+              <li>Artificial Intelligence (AI)</li>
+              <li>Systems Analysis</li>
+              <li>Access Management</li>
+              <li>Documentation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-card resume-card">
             <h3 class="resume-title">Project Coordinator</h3>
             <div class="resume-meta">
               <span class="resume-org">Afeka Tel Aviv Academic College of Engineering · Full-time</span>
-              <span class="resume-date">Dec 2024 – Present</span>
+              <span class="resume-date">Dec 2024 – Dec 2026</span>
             </div>
             <ul class="muted resume-list">
               <li>Organizing data and activities for efficient decision-making and business insights.</li>
@@ -634,10 +664,6 @@
         <div class="cert-card">
           <h3>Microsoft Entra ID (Azure AD) Administration</h3>
           <div class="muted">Udemy</div>
-        </div>
-        <div class="cert-card">
-          <h3>Project Management</h3>
-          <div class="muted">Campus IL</div>
         </div>
       </div>
     </section>
