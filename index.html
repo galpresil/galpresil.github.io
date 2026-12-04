@@ -17,6 +17,9 @@
     #carousel-movie-1:checked~.carousel-controls label[for="carousel-movie-1"],
     #carousel-movie-2:checked~.carousel-controls label[for="carousel-movie-2"],
     #carousel-movie-3:checked~.carousel-controls label[for="carousel-movie-3"],
+    #carousel-sentiment-1:checked~.carousel-controls label[for="carousel-sentiment-1"],
+    #carousel-sentiment-2:checked~.carousel-controls label[for="carousel-sentiment-2"],
+    #carousel-sentiment-3:checked~.carousel-controls label[for="carousel-sentiment-3"],
     #carousel-hr-1:checked~.carousel-controls label[for="carousel-hr-1"],
     #carousel-hr-2:checked~.carousel-controls label[for="carousel-hr-2"],
     #carousel-hr-3:checked~.carousel-controls label[for="carousel-hr-3"],
@@ -41,6 +44,18 @@
     }
 
     #carousel-movie-3:checked~.carousel-images {
+      transform: translateX(-200%);
+    }
+
+    #carousel-sentiment-1:checked~.carousel-images {
+      transform: translateX(0%);
+    }
+
+    #carousel-sentiment-2:checked~.carousel-images {
+      transform: translateX(-100%);
+    }
+
+    #carousel-sentiment-3:checked~.carousel-images {
       transform: translateX(-200%);
     }
 
@@ -95,6 +110,9 @@
     #carousel-movie-1:checked~.carousel-nav label[data-slide="1"],
     #carousel-movie-2:checked~.carousel-nav label[data-slide="2"],
     #carousel-movie-3:checked~.carousel-nav label[data-slide="3"],
+    #carousel-sentiment-1:checked~.carousel-nav label[data-slide="1"],
+    #carousel-sentiment-2:checked~.carousel-nav label[data-slide="2"],
+    #carousel-sentiment-3:checked~.carousel-nav label[data-slide="3"],
     #carousel-hr-1:checked~.carousel-nav label[data-slide="1"],
     #carousel-hr-2:checked~.carousel-nav label[data-slide="2"],
     #carousel-hr-3:checked~.carousel-nav label[data-slide="3"],
@@ -342,12 +360,48 @@
                   </p>
                 </div>
                 <div class="project-media">
-                  <div class="carousel-image">
-                    <video autoplay loop muted playsinline controls
-                      onvolumechange="this.muted=true; this.volume=0;"
-                      poster="Projects_imgs_and_videos/project_Home_Page.png" style="width:100%;">
-                      <source src="Projects_imgs_and_videos/FinalProject.mp4" type="video/mp4">
-                    </video>
+                  <div class="carousel">
+                    <input type="radio" name="carousel-sentiment" id="carousel-sentiment-1" checked>
+                    <input type="radio" name="carousel-sentiment" id="carousel-sentiment-2">
+                    <input type="radio" name="carousel-sentiment" id="carousel-sentiment-3">
+                    <div class="carousel-nav">
+                      <label for="carousel-sentiment-3" class="prev" data-slide="1"><i
+                          class="fas fa-angle-left"></i></label>
+                      <label for="carousel-sentiment-2" class="next" data-slide="1"><i
+                          class="fas fa-angle-right"></i></label>
+                      <label for="carousel-sentiment-1" class="prev" data-slide="2"><i
+                          class="fas fa-angle-left"></i></label>
+                      <label for="carousel-sentiment-3" class="next" data-slide="2"><i
+                          class="fas fa-angle-right"></i></label>
+                      <label for="carousel-sentiment-2" class="prev" data-slide="3"><i
+                          class="fas fa-angle-left"></i></label>
+                      <label for="carousel-sentiment-1" class="next" data-slide="3"><i
+                          class="fas fa-angle-right"></i></label>
+                    </div>
+                    <div class="carousel-images">
+                      <div class="carousel-image">
+                        <img src="Projects_imgs_and_videos/1_Sentiment_Home.png">
+                        <button class="zoom-btn"
+                          onclick="openModal('Projects_imgs_and_videos/1_Sentiment_Home.png')"><i
+                            class="fas fa-expand"></i></button>
+                      </div>
+                      <div class="carousel-image">
+                        <img src="Projects_imgs_and_videos/2_Sentiment_Analysis.png">
+                        <button class="zoom-btn"
+                          onclick="openModal('Projects_imgs_and_videos/2_Sentiment_Analysis.png')"><i
+                            class="fas fa-expand"></i></button>
+                      </div>
+                      <div class="carousel-image">
+                        <img src="Projects_imgs_and_videos/3_Sentiment_Dashboard_Overview.png">
+                        <button class="zoom-btn"
+                          onclick="openModal('Projects_imgs_and_videos/3_Sentiment_Dashboard_Overview.png')"><i
+                            class="fas fa-expand"></i></button>
+                      </div>
+                    </div>
+                    <div class="carousel-controls">
+                      <label for="carousel-sentiment-1"></label><label for="carousel-sentiment-2"></label><label
+                        for="carousel-sentiment-3"></label>
+                    </div>
                   </div>
                 </div>
                 <div class="project-meta-info">
