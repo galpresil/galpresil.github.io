@@ -1147,13 +1147,13 @@ footer {
 }
 
 .draggable-sticker:hover {
-  filter: drop-shadow(0 6px 10px rgba(44, 58, 71, 0.12));
+  filter: brightness(1.03) drop-shadow(0 6px 10px rgba(44, 58, 71, 0.13));
 }
 
 .draggable-sticker.is-dragging {
   cursor: grabbing;
   transition: filter 0.15s ease;
-  filter: drop-shadow(0 14px 20px rgba(44, 58, 71, 0.2));
+  filter: brightness(1.05) drop-shadow(0 14px 20px rgba(44, 58, 71, 0.22));
 }
 
 .draggable-sticker svg {
@@ -1171,10 +1171,12 @@ footer {
 .sticker-pos-6  { top: 122vh; right: 2.5vw; }
 .sticker-pos-7  { top: 146vh; left: 2vw; }
 .sticker-pos-8  { top: 162vh; right: 2.5vw; }
-.sticker-pos-9  { top: 184vh; left: 3vw; }
-.sticker-pos-10 { top: 218vh; right: 3.5vw; }
-.sticker-pos-11 { top: 248vh; left: 3.5vw; }
-.sticker-pos-12 { top: 288vh; right: 4vw; }
+.sticker-pos-9  { top: 184vh; left: 2.8vw; }
+.sticker-pos-10 { top: 214vh; right: 3.5vw; }
+.sticker-pos-11 { top: 242vh; left: 3.5vw; }
+.sticker-pos-12 { top: 276vh; right: 4vw; }
+.sticker-pos-13 { top: 294vh; left: 4vw; }
+.sticker-pos-14 { top: 326vh; left: 4.5vw; }
 
 @media (max-width: 1120px) {
   .sticker-side {

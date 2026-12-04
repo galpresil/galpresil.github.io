@@ -161,7 +161,7 @@
   </header>
 
   <main class="main-with-stickers">
-    <!-- Shared SVG Filter for Authentic Vinyl Die-Cut Sticker Look on White Paper -->
+    <!-- Shared SVG Filter for Glossy Laminated Vinyl Die-Cut Sticker Look -->
     <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
       <defs>
         <filter id="vinyl-sticker" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
@@ -173,20 +173,32 @@
           <feMorphology in="vinylAlpha" operator="dilate" radius="1" result="rimAlpha" />
           <feFlood flood-color="#ffffff" result="whiteFill" />
           <feComposite in="whiteFill" in2="vinylAlpha" operator="in" result="vinylBacking" />
-          <feFlood flood-color="#cfd9e3" result="rimFill" />
+          <feFlood flood-color="#c9d5e0" result="rimFill" />
           <feComposite in="rimFill" in2="rimAlpha" operator="in" result="vinylRim" />
-          <feDropShadow in="rimAlpha" dx="0" dy="3.5" stdDeviation="2.8" flood-color="#2c3a47" flood-opacity="0.16" result="vinylShadow" />
+          <feDropShadow in="rimAlpha" dx="0" dy="3.5" stdDeviation="2.8" flood-color="#2c3a47" flood-opacity="0.17" result="vinylShadow" />
+          <!-- Glossy laminated epoxy sheen & 3D bevel highlight -->
+          <feGaussianBlur in="vinylAlpha" stdDeviation="2" result="bevelBump" />
+          <feSpecularLighting in="bevelBump" surfaceScale="2.8" specularConstant="0.52" specularExponent="14" lighting-color="#ffffff" result="glossRaw">
+            <fePointLight x="24" y="18" z="58" />
+          </feSpecularLighting>
+          <feComposite in="glossRaw" in2="vinylAlpha" operator="in" result="vinylGloss" />
           <feMerge>
             <feMergeNode in="vinylShadow" />
             <feMergeNode in="vinylRim" />
             <feMergeNode in="vinylBacking" />
             <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="vinylGloss" />
           </feMerge>
         </filter>
         <linearGradient id="holo-pill" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#DFF3F2" />
           <stop offset="52%" stop-color="#EEF0FA" />
           <stop offset="100%" stop-color="#FBF0D9" />
+        </linearGradient>
+        <linearGradient id="sunset-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FCE3A6" />
+          <stop offset="55%" stop-color="#F7B79C" />
+          <stop offset="100%" stop-color="#DCEFF0" />
         </linearGradient>
       </defs>
     </svg>
@@ -211,6 +223,7 @@
           <g filter="url(#vinyl-sticker)">
             <rect x="20" y="15" width="68" height="46" rx="6" fill="#639094" stroke="#3E4E5E" stroke-width="2.2"/>
             <rect x="25" y="20" width="58" height="36" rx="3" fill="#F5FAFA" stroke="#3E4E5E" stroke-width="1.6"/>
+            <polygon points="27,20 42,20 27,37" fill="#FFFFFF" fill-opacity="0.75"/>
             <circle cx="30" cy="24.5" r="1.9" fill="#EE9688"/>
             <circle cx="35.5" cy="24.5" r="1.9" fill="#F5CC73"/>
             <circle cx="41" cy="24.5" r="1.9" fill="#84BCB9"/>
@@ -234,15 +247,18 @@
         </svg>
       </div>
 
-      <!-- 4. Ringed Planet (Hero bottom-right) -->
-      <div class="draggable-sticker sticker-pos-4" style="--rot: -9deg;" title="Drag me!">
-        <svg viewBox="0 0 104 84" width="80" height="65" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 4. Area & Line Analytics Graph (Hero bottom-right) -->
+      <div class="draggable-sticker sticker-pos-4" style="--rot: -8deg;" title="Drag me!">
+        <svg viewBox="0 0 98 84" width="82" height="70" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g filter="url(#vinyl-sticker)">
-            <circle cx="52" cy="42" r="20" fill="#84B9BC" stroke="#3E4E5E" stroke-width="2.2"/>
-            <path d="M38 32 Q46 27 56 30" stroke="#BCE0E2" stroke-width="3" stroke-linecap="round"/>
-            <path d="M20 49 C14 43, 28 33, 52 36 C76 39, 90 47, 84 53 C78 59, 60 56, 46 54 C31 52, 24 53, 20 49 Z" stroke="#F4CA74" stroke-width="5" fill="none"/>
-            <path d="M20 49 C15 44, 26 36, 35 35 M69 39 C83 43, 89 49, 84 53 C78 58, 56 56, 36 53 C25 51, 22 51, 20 49" stroke="#3E4E5E" stroke-width="2" stroke-linecap="round" fill="none"/>
-            <circle cx="80" cy="22" r="4" fill="#F7D07A" stroke="#3E4E5E" stroke-width="1.8"/>
+            <rect x="14" y="14" width="70" height="56" rx="12" fill="#F5FAFA" stroke="#3E4E5E" stroke-width="2.2"/>
+            <line x1="23" y1="30" x2="75" y2="30" stroke="#DCE8EA" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="23" y1="44" x2="75" y2="44" stroke="#DCE8EA" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M23 55 C32 52, 36 37, 45 40 C54 43, 60 25, 74 23 L74 59 L23 59 Z" fill="#BCE1E3" fill-opacity="0.75"/>
+            <path d="M23 55 C32 52, 36 37, 45 40 C54 43, 60 25, 74 23" stroke="#5E8E92" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="45" cy="40" r="3.3" fill="#FFFFFF" stroke="#3E4E5E" stroke-width="2"/>
+            <circle cx="74" cy="23" r="4" fill="#F6CE76" stroke="#3E4E5E" stroke-width="2"/>
+            <path d="M18 24 L32 16 L41 16 L18 31 Z" fill="#FFFFFF" fill-opacity="0.65"/>
           </g>
         </svg>
       </div>
@@ -306,31 +322,39 @@
         </svg>
       </div>
 
-      <!-- 9. Pastel Game Die (Projects lower-left) -->
-      <div class="draggable-sticker sticker-pos-9 sticker-side" style="--rot: 11deg;" title="Drag me!">
-        <svg viewBox="0 0 86 86" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 9. Sunset & Ocean Wave ("Gal") Sticker (Projects lower-left) -->
+      <div class="draggable-sticker sticker-pos-9 sticker-side" style="--rot: -8deg;" title="Drag me!">
+        <svg viewBox="0 0 92 92" width="74" height="74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="wave-badge-clip">
+              <circle cx="46" cy="46" r="30"/>
+            </clipPath>
+          </defs>
           <g filter="url(#vinyl-sticker)">
-            <rect x="19" y="19" width="48" height="48" rx="11" fill="#E9F5F5" stroke="#3E4E5E" stroke-width="2.2"/>
-            <circle cx="32" cy="32" r="3.5" fill="#639094"/>
-            <circle cx="54" cy="32" r="3.5" fill="#639094"/>
-            <circle cx="43" cy="43" r="3.5" fill="#EB9486"/>
-            <circle cx="32" cy="54" r="3.5" fill="#639094"/>
-            <circle cx="54" cy="54" r="3.5" fill="#639094"/>
+            <circle cx="46" cy="46" r="30" fill="url(#sunset-sky)"/>
+            <g clip-path="url(#wave-badge-clip)">
+              <circle cx="46" cy="42" r="13" fill="#F8CF72" stroke="#3E4E5E" stroke-width="2"/>
+              <path d="M14 55 C24 49, 34 51, 44 56 C54 61, 66 55, 78 51 V80 H14 Z" fill="#85BDC0" stroke="#3E4E5E" stroke-width="2"/>
+              <path d="M14 63 C26 55, 38 45, 50 51 C56 54, 53 60, 47 59 C43 58, 44 54, 48 54 M14 63 C28 58, 44 66, 60 62 C68 60, 74 57, 78 59 V82 H14 Z" fill="#5D8E92" stroke="#3E4E5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 22 L42 14 L50 16 L20 32 Z" fill="#FFFFFF" fill-opacity="0.42"/>
+            </g>
+            <circle cx="46" cy="46" r="30" stroke="#3E4E5E" stroke-width="2.3" fill="none"/>
           </g>
         </svg>
       </div>
 
-      <!-- 10. Cozy Coffee Mug (Experience right) -->
-      <div class="draggable-sticker sticker-pos-10 sticker-side" style="--rot: -8deg;" title="Drag me!">
-        <svg viewBox="0 0 90 94" width="68" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 10. Segmented Donut / Pie Analytics Graph (Experience right) -->
+      <div class="draggable-sticker sticker-pos-10 sticker-side" style="--rot: 9deg;" title="Drag me!">
+        <svg viewBox="0 0 92 92" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g filter="url(#vinyl-sticker)">
-            <path d="M35 23 Q32 17 36 13 M46 21 Q43 15 47 11" stroke="#8FA0AE" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M58 40 H65 C69.5 40 73 43.5 73 48 C73 52.5 69.5 56 65 56 H58" stroke="#3E4E5E" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M58 40 H65 C69.5 40 73 43.5 73 48 C73 52.5 69.5 56 65 56 H58" stroke="#89BFC2" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M23 33 H59 V57 C59 67 51 74 41 74 C31 74 23 67 23 57 V33 Z" fill="#F8FBFB" stroke="#3E4E5E" stroke-width="2.2"/>
-            <rect x="23" y="45" width="36" height="14" fill="#89BFC2" stroke="#3E4E5E" stroke-width="2"/>
-            <path d="M41 55 C41 55 37 52 37 49.8 C37 48.5 38.2 47.8 39.3 48.3 C40.1 48.6 41 49.5 41 49.5 C41 49.5 41.9 48.6 42.7 48.3 C43.8 47.8 45 48.5 45 49.8 C45 52 41 55 41 55 Z" fill="#F29E91"/>
-            <ellipse cx="41" cy="33" rx="18" ry="4.5" fill="#C49A76" stroke="#3E4E5E" stroke-width="2"/>
+            <!-- Main teal & gold sectors -->
+            <path d="M44 46 L44 17 A29 29 0 1 0 72 54 Z" fill="#77B1B4" stroke="#3E4E5E" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M44 46 L72 54 A29 29 0 0 0 64 25 Z" fill="#F6CE76" stroke="#3E4E5E" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Popped-out coral slice -->
+            <path d="M47 42 L67 21 A29 29 0 0 0 47 13 Z" fill="#F09B8E" stroke="#3E4E5E" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Center donut hole -->
+            <circle cx="45" cy="45" r="12" fill="#FFFFFF" stroke="#3E4E5E" stroke-width="2.2"/>
+            <path d="M24 34 Q28 24 37 21" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75"/>
           </g>
         </svg>
       </div>
@@ -358,6 +382,37 @@
             <polygon points="49,22 82,36 49,50 16,36" fill="#4A5A6A" stroke="#3E4E5E" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M49 36 L74 44 V58" stroke="#F5CB70" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="74" cy="59" r="3.5" fill="#F5CB70" stroke="#3E4E5E" stroke-width="1.6"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 13. Pastel Seashell & Pearl (Education left) -->
+      <div class="draggable-sticker sticker-pos-13 sticker-side" style="--rot: -11deg;" title="Drag me!">
+        <svg viewBox="0 0 90 86" width="68" height="65" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g filter="url(#vinyl-sticker)">
+            <path d="M45 64 L35 69 H55 L45 64 Z" fill="#F4B8A8" stroke="#3E4E5E" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M45 64 C24 58, 15 41, 22 27 C26 20, 34 22, 37 25 C40 18, 50 18, 53 25 C56 22, 64 20, 68 27 C75 41, 66 58, 45 64 Z" fill="#FAD4C8" stroke="#3E4E5E" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M45 63 V24 M45 63 L33 27 M45 63 L57 27 M45 63 L24 36 M45 63 L66 36" stroke="#3E4E5E" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="67" cy="60" r="5.5" fill="#FFFDF9" stroke="#3E4E5E" stroke-width="1.9"/>
+            <circle cx="65.5" cy="58.5" r="1.6" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 14. Mini Pastel Mechanical Keyboard (Certifications left) -->
+      <div class="draggable-sticker sticker-pos-14 sticker-side" style="--rot: 7deg;" title="Drag me!">
+        <svg viewBox="0 0 108 68" width="84" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g filter="url(#vinyl-sticker)">
+            <rect x="12" y="16" width="84" height="38" rx="8" fill="#DCE8EC" stroke="#3E4E5E" stroke-width="2.2"/>
+            <rect x="19" y="22" width="11" height="9" rx="2.5" fill="#F09B8E" stroke="#3E4E5E" stroke-width="1.6"/>
+            <rect x="33" y="22" width="11" height="9" rx="2.5" fill="#FFFFFF" stroke="#3E4E5E" stroke-width="1.6"/>
+            <rect x="47" y="22" width="11" height="9" rx="2.5" fill="#FFFFFF" stroke="#3E4E5E" stroke-width="1.6"/>
+            <rect x="61" y="22" width="11" height="9" rx="2.5" fill="#FFFFFF" stroke="#3E4E5E" stroke-width="1.6"/>
+            <rect x="75" y="22" width="14" height="9" rx="2.5" fill="#89BFC2" stroke="#3E4E5E" stroke-width="1.6"/>
+            <rect x="19" y="35" width="14" height="10" rx="2.5" fill="#F6CE76" stroke="#3E4E5E" stroke-width="1.6"/>
+            <rect x="36" y="35" width="36" height="10" rx="2.5" fill="#FFFFFF" stroke="#3E4E5E" stroke-width="1.6"/>
+            <rect x="75" y="35" width="14" height="10" rx="2.5" fill="#89BFC2" stroke="#3E4E5E" stroke-width="1.6"/>
+            <path d="M16 20 L34 16 L44 16 L16 27 Z" fill="#FFFFFF" fill-opacity="0.5"/>
           </g>
         </svg>
       </div>
