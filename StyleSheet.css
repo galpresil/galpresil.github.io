@@ -1021,21 +1021,22 @@ footer {
   color: var(--text-muted);
   background: transparent;
   border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
   padding: 6px 2px;
   cursor: pointer;
-  transition: color 0.25s ease;
+  transition: color 0.22s ease;
 }
 
 .filter-btn::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 50%;
+  right: 50%;
   bottom: 0;
   height: 1px;
   background-color: #6b7280;
-  transform: scaleX(0);
-  transition: transform 0.25s ease;
+  transition: left 0.22s ease, right 0.22s ease;
 }
 
 .filter-btn:hover {
@@ -1048,7 +1049,8 @@ footer {
 }
 
 .filter-btn.active::after {
-  transform: scaleX(1);
+  left: 0;
+  right: 0;
 }
 
 .project-card.hidden-by-filter {
