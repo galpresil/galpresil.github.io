@@ -322,14 +322,21 @@ section {
 }
 
 .cert-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 15px;
 }
 
-@media(max-width: 768px) {
-  .cert-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+.cert-grid .cert-card {
+  flex: 1 1 220px;
+  max-width: 270px;
+}
+
+@media(max-width: 560px) {
+  .cert-grid .cert-card {
+    flex-basis: 100%;
+    max-width: 100%;
   }
 }
 
