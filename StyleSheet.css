@@ -1165,18 +1165,16 @@ footer {
 /* Initial scattered positions across sections */
 .sticker-pos-1  { top: 17vh; left: 10vw; }
 .sticker-pos-2  { top: 21vh; right: 9vw; }
-.sticker-pos-3  { top: 69vh; left: 13vw; }
-.sticker-pos-4  { top: 68vh; right: 12vw; }
-.sticker-pos-5  { top: 108vh; left: 2.5vw; }
-.sticker-pos-6  { top: 122vh; right: 2.5vw; }
-.sticker-pos-7  { top: 146vh; left: 2vw; }
-.sticker-pos-8  { top: 162vh; right: 2.5vw; }
-.sticker-pos-9  { top: 184vh; left: 2.8vw; }
-.sticker-pos-10 { top: 214vh; right: 3.5vw; }
-.sticker-pos-11 { top: 242vh; left: 3.5vw; }
-.sticker-pos-12 { top: 276vh; right: 4vw; }
-.sticker-pos-13 { top: 294vh; left: 4vw; }
-.sticker-pos-14 { top: 326vh; left: 4.5vw; }
+.sticker-pos-3  { top: 68vh; left: 12vw; }
+.sticker-pos-4  { top: 69vh; right: 13vw; }
+.sticker-pos-5  { top: 110vh; left: 2.5vw; }
+.sticker-pos-6  { top: 126vh; right: 2.5vw; }
+.sticker-pos-7  { top: 154vh; left: 2vw; }
+.sticker-pos-8  { top: 176vh; right: 2.5vw; }
+.sticker-pos-9  { top: 212vh; right: 3.5vw; }
+.sticker-pos-10 { top: 242vh; left: 3.5vw; }
+.sticker-pos-11 { top: 278vh; right: 4vw; }
+.sticker-pos-12 { top: 308vh; left: 3.2vw; }
 
 @media (max-width: 1120px) {
   .sticker-side {
