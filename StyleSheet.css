@@ -805,24 +805,22 @@ section {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
   border: none;
   outline: none;
-  background: rgba(240, 242, 244, 0.9);
+  background: transparent;
   color: var(--text-main);
-  font-size: 1.3rem;
+  font-size: 2rem;
+  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
   z-index: 10000;
 }
 
 .modal-nav:hover {
-  background: #e5e9ee;
+  color: #777777;
 }
 
 .modal-prev {
@@ -839,9 +837,8 @@ section {
   }
 
   .modal-nav {
-    width: 36px;
-    height: 36px;
-    font-size: 1.1rem;
+    font-size: 1.5rem;
+    padding: 6px;
   }
 
   .modal-prev {
