@@ -1144,59 +1144,50 @@ footer {
   touch-action: none;
   transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
   transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.22s ease;
-  filter:
-    drop-shadow(0 2px 0 #ffffff)
-    drop-shadow(0 -2px 0 #ffffff)
-    drop-shadow(2px 0 0 #ffffff)
-    drop-shadow(-2px 0 0 #ffffff)
-    drop-shadow(0 6px 14px rgba(74, 90, 106, 0.14));
 }
 
 .draggable-sticker:hover {
-  filter:
-    drop-shadow(0 2px 0 #ffffff)
-    drop-shadow(0 -2px 0 #ffffff)
-    drop-shadow(2px 0 0 #ffffff)
-    drop-shadow(-2px 0 0 #ffffff)
-    drop-shadow(0 10px 20px rgba(74, 90, 106, 0.2));
+  filter: drop-shadow(0 6px 10px rgba(44, 58, 71, 0.12));
 }
 
 .draggable-sticker.is-dragging {
   cursor: grabbing;
   transition: filter 0.15s ease;
-  filter:
-    drop-shadow(0 2px 0 #ffffff)
-    drop-shadow(0 -2px 0 #ffffff)
-    drop-shadow(2px 0 0 #ffffff)
-    drop-shadow(-2px 0 0 #ffffff)
-    drop-shadow(0 16px 28px rgba(74, 90, 106, 0.26));
+  filter: drop-shadow(0 14px 20px rgba(44, 58, 71, 0.2));
 }
 
 .draggable-sticker svg {
   display: block;
+  overflow: visible;
   pointer-events: none;
 }
 
-/* Initial scattered positions */
-.sticker-pos-1 { top: 18vh; left: 11vw; }
-.sticker-pos-2 { top: 24vh; right: 10vw; }
-.sticker-pos-3 { top: 68vh; left: 15vw; }
-.sticker-pos-4 { top: 118vh; left: 3.5vw; }
-.sticker-pos-5 { top: 148vh; right: 3.5vw; }
-.sticker-pos-6 { top: 215vh; right: 4.5vw; }
-.sticker-pos-7 { top: 278vh; left: 4.5vw; }
+/* Initial scattered positions across sections */
+.sticker-pos-1  { top: 17vh; left: 10vw; }
+.sticker-pos-2  { top: 21vh; right: 9vw; }
+.sticker-pos-3  { top: 69vh; left: 13vw; }
+.sticker-pos-4  { top: 68vh; right: 12vw; }
+.sticker-pos-5  { top: 108vh; left: 2.5vw; }
+.sticker-pos-6  { top: 122vh; right: 2.5vw; }
+.sticker-pos-7  { top: 146vh; left: 2vw; }
+.sticker-pos-8  { top: 162vh; right: 2.5vw; }
+.sticker-pos-9  { top: 184vh; left: 3vw; }
+.sticker-pos-10 { top: 218vh; right: 3.5vw; }
+.sticker-pos-11 { top: 248vh; left: 3.5vw; }
+.sticker-pos-12 { top: 288vh; right: 4vw; }
 
-@media (max-width: 1220px) {
-  .sticker-desktop-only {
+@media (max-width: 1120px) {
+  .sticker-side {
     display: none;
   }
 }
 
 @media (max-width: 768px) {
-  .sticker-pos-1 { top: 12vh; left: 6vw; }
-  .sticker-pos-2 { top: 13vh; right: 6vw; }
-  .sticker-pos-3 { top: 76vh; right: 10vw; left: auto; }
+  .sticker-pos-1 { top: 11vh; left: 5vw; }
+  .sticker-pos-2 { top: 12vh; right: 4vw; }
+  .sticker-pos-3 { top: 75vh; left: 6vw; }
+  .sticker-pos-4 { top: 75vh; right: 5vw; }
   .draggable-sticker svg {
-    transform: scale(0.82);
+    transform: scale(0.8);
   }
 }
