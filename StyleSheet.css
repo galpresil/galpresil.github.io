@@ -1130,7 +1130,7 @@ footer {
 @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Mouse droplets */
-.drop { position: fixed; pointer-events: none; z-index: 9999; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1px solid rgba(108,154,158,0.55); background: rgba(163,201,201,0.18); animation: dropRipple 0.9s ease-out forwards; }
+.drop { position: fixed; pointer-events: none; z-index: 9999; width: var(--s, 14px); height: var(--s, 14px); margin: calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2); border-radius: 50%; border: 1px solid rgba(38,166,154,0.7); background: rgba(77,208,196,0.25); animation: dropRipple 0.9s ease-out forwards; }
 @keyframes dropRipple { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(2.6); opacity: 0; } }
 
 /* Back to top */

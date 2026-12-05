@@ -863,7 +863,7 @@
       if (n - last < 70 || Math.hypot(e.clientX - lx, e.clientY - ly) < 18) return;
       last = n; lx = e.clientX; ly = e.clientY;
       var d = document.createElement("span");
-      d.className = "drop"; d.style.left = e.clientX + "px"; d.style.top = e.clientY + "px";
+      d.className = "drop"; d.style.setProperty("--s", (8 + Math.random() * 26) + "px"); d.style.left = e.clientX + "px"; d.style.top = e.clientY + "px";
       document.body.appendChild(d);
       setTimeout(function () { d.remove(); }, 900);
     });
