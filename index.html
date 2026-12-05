@@ -862,11 +862,11 @@
       var n = Date.now();
       if (n - last < 70 || Math.hypot(e.clientX - lx, e.clientY - ly) < 18) return;
       last = n; lx = e.clientX; ly = e.clientY;
-      var cols = ["#fff8d6", "#ffffff", "#ffe9f3", "#e6fbff", "#fff0b3"];
+      var cols = ["#ffc933", "#ff8fc2", "#5fd3f3", "#b794f6", "#ffb15c", "#4dd0c4"];
       for (var i = 0; i < 3; i++) {
         var d = document.createElement("span");
         d.className = "drop";
-        d.style.setProperty("--s", (3 + Math.random() * 10) + "px");
+        d.style.setProperty("--s", (5 + Math.random() * 11) + "px");
         d.style.setProperty("--c", cols[Math.floor(Math.random() * cols.length)]);
         d.style.setProperty("--dx", (Math.random() * 20 - 10) + "px");
         d.style.left = (e.clientX + Math.random() * 24 - 12) + "px";
