@@ -856,27 +856,6 @@
   var b = document.getElementById("backToTop");
   window.addEventListener("scroll", function () { b.classList.toggle("show", window.scrollY > 400); });
   b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
-  if (window.matchMedia("(pointer: fine)").matches) {
-    var last = 0, lx = 0, ly = 0;
-    document.addEventListener("mousemove", function (e) {
-      var n = Date.now();
-      if (n - last < 70 || Math.hypot(e.clientX - lx, e.clientY - ly) < 18) return;
-      last = n; lx = e.clientX; ly = e.clientY;
-      var cols = ["#ffc933", "#ff8fc2", "#5fd3f3", "#b794f6", "#ffb15c", "#4dd0c4"];
-      for (var i = 0; i < 3; i++) {
-        var d = document.createElement("span");
-        d.className = "drop";
-        d.style.setProperty("--s", (5 + Math.random() * 11) + "px");
-        d.style.setProperty("--c", cols[Math.floor(Math.random() * cols.length)]);
-        d.style.setProperty("--dx", (Math.random() * 20 - 10) + "px");
-        d.style.left = (e.clientX + Math.random() * 24 - 12) + "px";
-        d.style.top = (e.clientY + Math.random() * 24 - 12) + "px";
-        d.style.animationDelay = (Math.random() * 0.15) + "s";
-        document.body.appendChild(d);
-        (function (x) { setTimeout(function () { x.remove(); }, 1900); })(d);
-      }
-    });
-  }
 })();
 </script>
 </body>
