@@ -850,6 +850,26 @@
   </div>
   <div id="copy-toast" class="copy-toast"><i class="fas fa-check"></i> Link Copied</div>
   <script src="Script.js?v=20261204d"></script>
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<script>
+(function () {
+  var b = document.getElementById("backToTop");
+  window.addEventListener("scroll", function () { b.classList.toggle("show", window.scrollY > 400); });
+  b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  if (window.matchMedia("(pointer: fine)").matches) {
+    var last = 0, lx = 0, ly = 0;
+    document.addEventListener("mousemove", function (e) {
+      var n = Date.now();
+      if (n - last < 70 || Math.hypot(e.clientX - lx, e.clientY - ly) < 18) return;
+      last = n; lx = e.clientX; ly = e.clientY;
+      var d = document.createElement("span");
+      d.className = "drop"; d.style.left = e.clientX + "px"; d.style.top = e.clientY + "px";
+      document.body.appendChild(d);
+      setTimeout(function () { d.remove(); }, 900);
+    });
+  }
+})();
+</script>
 </body>
 
 </html>
