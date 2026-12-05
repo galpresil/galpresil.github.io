@@ -1130,8 +1130,8 @@ footer {
 @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Mouse droplets */
-.drop { position: fixed; pointer-events: none; z-index: 9999; width: var(--s, 14px); height: var(--s, 14px); margin: calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2); border-radius: 50%; border: 1px solid rgba(38,166,154,0.7); background: rgba(77,208,196,0.25); animation: dropRipple 0.9s ease-out forwards; }
-@keyframes dropRipple { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(2.6); opacity: 0; } }
+.drop { position: fixed; pointer-events: none; z-index: 9999; width: var(--s, 14px); height: var(--s, 14px); margin: calc(var(--s, 14px) / -2) 0 0 calc(var(--s, 14px) / -2); background: #4dd0c4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: sparkle 0.9s ease-out forwards; }
+@keyframes sparkle { 0% { transform: scale(0) rotate(0); opacity: 1; } 40% { transform: scale(1) rotate(45deg); opacity: 1; } 100% { transform: translateY(14px) scale(0.2) rotate(120deg); opacity: 0; } } }
 
 /* Back to top */
 #backToTop { position: fixed; right: 24px; bottom: 24px; background: none; border: none; padding: 6px; color: #9aa3ab; font-size: 1.6rem; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s, transform .3s, color .2s, visibility .3s; z-index: 900; }
