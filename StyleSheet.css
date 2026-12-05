@@ -926,7 +926,7 @@ section {
 /* ---------------------------------------------- Footer ---------------------------------------------- */
 footer {
   background: transparent;
-  border-top: 1px solid var(--border-light);
+  border-top: none;
   color: var(--text-muted);
   font-size: 13px;
   padding: 20px 0;
