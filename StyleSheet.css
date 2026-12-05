@@ -1121,3 +1121,10 @@ footer {
 .project-card.hidden-by-filter {
   display: none;
 }
+/* Wave animation */
+.wave-bottom { width: 100%; height: 60px; overflow: hidden; line-height: 0; }
+.wave-bottom svg { width: 200%; height: 100%; display: block; }
+.wave { fill: var(--accent-2); }
+.wave1 { opacity: 0.5; animation: waveMove 10s linear infinite; }
+.wave2 { opacity: 0.35; animation: waveMove 16s linear infinite reverse; }
+@keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
